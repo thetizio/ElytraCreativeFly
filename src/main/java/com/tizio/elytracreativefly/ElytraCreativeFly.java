@@ -3,6 +3,7 @@ package com.tizio.elytracreativefly;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -35,8 +36,8 @@ public class ElytraCreativeFly {
     }
 
     public void onChangeArmor(LivingEquipmentChangeEvent event){
-        if (event.getEntity() instanceof Player player){
-            if ((ElytraCreativeFly.CURIOS_LOADED && !CuriosCompat.hasElytra(player)) || !ElytraCreativeFly.CURIOS_LOADED) {
+        if (event.getEntity() instanceof Player player && event.getSlot() == EquipmentSlot.CHEST){
+            if (!ElytraCreativeFly.CURIOS_LOADED || !CuriosCompat.hasElytra(player)) {
                 if (event.getTo().is(ELYTRAS)) {
                     player.getAbilities().mayfly = true;
                     player.onUpdateAbilities();
